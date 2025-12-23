@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ランダム2個選択</title>
+  <style>
+    body {
+      font-family: sans-serif;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, 90px);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;     /* ← 数字を大きく */
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.6);  /* ← チェックボックスを大きく */
+      transform-origin: left center;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 18px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>1〜13からランダムに2個選ぶ</h2>
+
+<div class="grid">
+  <!-- 1～7 -->
+  <script>
+    for (let i = 1; i <= 7; i++) {
+      document.write(`
+        <label>
+          <input type="checkbox" value="${i}"> ${i}
+        </label>
+      `);
+    }
+  </script>
+</div>
+
+<div class="grid">
+  <!-- 8～13 -->
+  <script>
+    for (let i = 8; i <= 13; i++) {
+      document.write(`
+        <label>
+          <input type="checkbox" value="${i}"> ${i}
+        </label>
+      `);
+    }
+  </script>
+</div>
+
+<button onclick="pickRandom()">ランダムに2個選ぶ</button>
+
+<div id="result"></div>
+
+<script>
+  function pickRandom() {
+    const checked = Array.from(
+      document.querySelectorAll('input[type="checkbox"]:checked')
+    ).map(cb => cb.value);
+
+    if (checked.length < 2) {
+      document.getElementById("result").textContent =
+        "2個以上チェックしてください。";
+      return;
+    }
+
+    const shuffled = checked.sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, 2);
+
+    document.getElementById("result").textContent =
+      `選ばれた数字: ${selected.join(", ")}`;
+  }
+</script>
+
+</body>
+</html>
